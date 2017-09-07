@@ -46,3 +46,8 @@ next is to make sure the transformation of the parameters in data_out into `lamb
 
 This function is already in lalsuite https://versions.ligo.org/cgit/lalsuite/tree/lalinference/python/lalinference/rapid_pe/lalsimutils.py#n787
 Looking at https://journals.aps.org/prd/pdf/10.1103/PhysRevD.89.103012
+
+According to equation 5:
+`lamba_til = 8/13[(1+7eta+31eta^2)(lamba1+lamba2)+ sqrt(1-4eta)(1+9eta+11eta^2)(lambda1-lambda2)]`
+and equation 6
+`delta_lamba_til = 1/2[sqrt(1-4eta)(1-13272/1319 eta + 8944/1319 eta^2)(lambda+lambda2)+ (1-15910/1319 eta + 32850/1319 eta^2 + 3380/1319 eta^3)(lambda1-lambda2)]`
