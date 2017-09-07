@@ -18,6 +18,12 @@ The first snippet of code to be reviewed is to make sure that the samples are be
 
 I propose to change the reading of the data to as follows
 
+    def read_posterior_samples(filename_samples):
+
+        from astropy.table import Table
+        data_out = Table.read(filename_samples, format='ascii')
+        return data_out
+
 next is to make sure the transformation of the parameters in data_out into `lamba1` and `lambda2` values is correct
 
     def tidal_lambda_from_tilde(mass1, mass2, lam_til, dlam_til):
@@ -35,7 +41,7 @@ next is to make sure the transformation of the parameters in data_out into `lamb
 
         lambda1 = 0.5 * ((c - d) * lam_til - (a - b) * dlam_til)/(b*c - a*d)
         lambda2 = 0.5 * ((c + d) * lam_til - (a + b) * dlam_til)/(a*d - b*c)
-
-This function is already in lalsuite and reviewed. https://versions.ligo.org/cgit/lalsuite/tree/lalinference/python/lalinference/rapid_pe/lalsimutils.py#n787
  
         return data_out
+
+This function is already in lalsuite and reviewed. https://versions.ligo.org/cgit/lalsuite/tree/lalinference/python/lalinference/rapid_pe/lalsimutils.py#n787
