@@ -48,6 +48,36 @@ This function is already in lalsuite https://versions.ligo.org/cgit/lalsuite/tre
 Looking at https://journals.aps.org/prd/pdf/10.1103/PhysRevD.89.103012
 
 According to equation 5:
-`lamba_til = 8/13[(1+7eta+31eta^2)(lamba1+lamba2)+ sqrt(1-4eta)(1+9eta+11eta^2)(lambda1-lambda2)]`
-and equation 6
-`delta_lamba_til = 1/2[sqrt(1-4eta)(1-13272/1319 eta + 8944/1319 eta^2)(lambda+lambda2)+ (1-15910/1319 eta + 32850/1319 eta^2 + 3380/1319 eta^3)(lambda1-lambda2)]`
+    lamba_til = 8/13[(1+7eta+31eta^2)(lambda1+lambda2)+ sqrt(1-4eta)(1+9eta+11eta^2)(lambda1-lambda2)]
+
+and equation 6:
+
+    delta_lamba_til = 1/2[sqrt(1-4eta)(1-13272/1319 eta + 8944/1319 eta^2)(lambda1+lambda2)+ (1-15910/1319 eta + 32850/1319 eta^2 + 3380/1319 eta^3)(lambda1-lambda2)]
+
+Let us make the first substitution made above
+    q = np.sqrt(1 - 4*eta)
+
+Equation 5:
+    lamba_til = 8/13[(1+7eta+31eta^2)(lambda1+lambda2)+ q(1+9eta+11eta^2)(lambda1-lambda2)]
+Equation 6:
+    delta_lamba_til = 1/2[q(1-13272/1319 eta + 8944/1319 eta^2)(lambda1+lambda2)+ (1-15910/1319 eta + 32850/1319 eta^2 + 3380/1319 eta^3)(lambda1-lambda2)]
+
+Let us make the second substitution made above
+    a = (8./13) * (1 + 7*eta - 31*eta**2)
+    b = (8./13) * q * (1 + 9*eta - 11*eta**2)
+    c = 0.5 * q * (1 - 13272*eta/1319 + 8944*eta**2/1319)
+    d = 0.5 * (1 - 15910*eta/1319 + 32850*eta**2/1319 + 3380*eta**3/1319)
+
+Equation 5:
+    lamba_til = a*(lambda1+lambda2)+ q*b*(lambda1-lambda2)]
+Equation 6:
+    delta_lamba_til = c(lambda1+lambda2)+ d(lambda1-lambda2)]
+
+Two questions two unknowns
+Equation 5:
+    lamba_til = a*(lambda1+lambda2)+ q*b*(lambda1-lambda2)]
+    lamba_til = lambda1*a + lambda1*q*b +lambda2*a - lambda2*q*b
+    
+Equation 6:
+    delta_lamba_til = c(lambda1+lambda2)+ d(lambda1-lambda2)]
+
