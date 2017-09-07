@@ -44,4 +44,5 @@ next is to make sure the transformation of the parameters in data_out into `lamb
  
         return data_out
 
-This function is already in lalsuite and reviewed. https://versions.ligo.org/cgit/lalsuite/tree/lalinference/python/lalinference/rapid_pe/lalsimutils.py#n787
+This function is already in lalsuite https://versions.ligo.org/cgit/lalsuite/tree/lalinference/python/lalinference/rapid_pe/lalsimutils.py#n787
+Looking at https://journals.aps.org/prd/pdf/10.1103/PhysRevD.89.103012
