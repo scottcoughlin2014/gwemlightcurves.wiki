@@ -76,7 +76,7 @@ Let us make the second substitution made above
 
 Equation 5:
 
-    lamba_til = a*(lambda1+lambda2)+ q*b*(lambda1-lambda2)]
+    lamba_til = a*(lambda1+lambda2)+ b*(lambda1-lambda2)]
 
 Equation 6:
 
@@ -85,10 +85,10 @@ Equation 6:
 Two equations two unknowns
 Equation 5:
 
-    lamba_til = a*(lambda1+lambda2)+ q*b*(lambda1-lambda2)]
-    lamba_til = lambda1*a + lambda1*q*b +lambda2*a - lambda2*q*b
-    lamba_til = lambda1(a + q*b) +lambda2(a - q*b)
-    [lamba_til - lambda2(a - q*b)]/(a + q*b) = lambda1
+    lamba_til = a*(lambda1+lambda2)+ b*(lambda1-lambda2)]
+    lamba_til = lambda1*a + lambda1*b +lambda2*a - lambda2*b
+    lamba_til = lambda1(a + b) +lambda2(a - b)
+    [lamba_til - lambda2(a - b)]/(a + b) = lambda1
     
 Equation 6:
 
@@ -98,25 +98,42 @@ Equation 6:
 
 Substitute
 
-    [lamba_til - lambda2(a - q*b)]/(a + q*b) = [delta_lamba_til -lambda2(c-d)]/(c+ d)
-    lamba_til/(a + q*b) - delta_lamba_til/(c+ d) = lambda2(a - q*b)/(a + q*b) - lambda2(c-d)/(c+ d)
-    lamba_til/(a + q*b) - delta_lamba_til/(c+ d) = lambda2[(a - q*b)/(a + q*b) - (c-d)/(c+ d)]
-    [lamba_til/(a + q*b) - delta_lamba_til/(c+ d)]/[(a - q*b)/(a + q*b) - (c-d)/(c+ d)] = lambda2
+    [lamba_til - lambda2(a - b)]/(a + b) = [delta_lamba_til -lambda2(c-d)]/(c+ d)
+    lamba_til/(a + b) - delta_lamba_til/(c+ d) = lambda2(a - b)/(a + b) - lambda2(c-d)/(c+ d)
+    lamba_til/(a + b) - delta_lamba_til/(c+ d) = lambda2[(a - b)/(a + b) - (c-d)/(c+ d)]
+    [lamba_til/(a + b) - delta_lamba_til/(c+ d)]/[(a - b)/(a + b) - (c-d)/(c+ d)] = lambda2
 
 Try and make lambda2 less messy
 
-    [lamba_til/(a + q*b) - delta_lamba_til/(c+ d)]/[(a - q*b)/(a + q*b) - (c-d)/(c+ d)]
+    [lamba_til/(a + b) - delta_lamba_til/(c+ d)]/[(a - q*b)/(a + b) - (c-d)/(c+ d)]
 
 Start with the denominator
 
-    1/[(a - q*b)/(a + q*b) - (c-d)/(c+ d)] = ((c + d) (a + bq))/(2 (ad - bcq)) 
+    1/[(a - b)/(a + b) - (c-d)/(c+ d)] = ((c + d) (a + b))/(2 (ad - bc)) 
 
 lambda2 becomes
 
-    lambda2 = [lamba_til(c + d) - delta_lamba_til(a + q*b)]/(2 (ad - bcq))
+    lambda2 = [lamba_til(c + d) - delta_lamba_til(a + b)]/(2 (ad - bc))
     #from code
     lambda2 = 0.5 * ((c + d) * lam_til - (a + b) * dlam_til)/(a*d - b*c)
+    **APPROVED**
 
-now solve for lambda2 interms of lambda1 to get lamda1 out
+now solve for lambda2 in terms of lambda1 to get lamda1 out
+
+    [lamba_til- lambda1(a + b)]/(a-b) = lambda2   
+    [lamba_til- lambda1(a + b)]= (a-b)[lamba_til(c + d) - delta_lamba_til(a + b)]/(2 (ad - bc))
+    [lambda_til - (a-b)[lamba_til(c + d) - delta_lamba_til(a + b)]/(2 (ad - bc))] = lambda1(a + b)
+
+
+
+    [lambda_til - [lamba_til(a d - b c) + lamba_til(a c - b d) - delta_lamba_til(a + b)(a-b)]/(2 (ad - bc))] = lambda1(a + b)
+    [lambda_til - (1/2)lamba_til + (1/2)lamba_til(a c - b d)/((ad - bc)) - (1/2)delta_lamba_til(a + b)(a-b)/((ad - bc))] = lambda1(a + b)
+    [(1/2)lamba_til + (1/2)lamba_til(a c - b d)/((ad - bc)) - (1/2)delta_lamba_til(a + b)(a-b)/((ad - bc))] = lambda1(a + b)
+    (1/2)[lamba_til[1 + (a c - b d)/((ad - bc))] - delta_lamba_til(a + b)(a-b)/((ad - bc))] = lambda1(a + b)
+    (1/2)[lamba_til/(a+b)[1 + (a c - b d)/((ad - bc))] - delta_lamba_til(a-b)/((ad - bc))] = lambda1
+
+((a - b) (c + d))/((a + b) (a d - b c))
+
+Reduce again
 
     
