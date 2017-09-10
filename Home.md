@@ -97,5 +97,26 @@ Equation 6:
     [delta_lamba_til -lambda2(c-d)]/(c+ d) = lambda1
 
 Substitute
-    lamba_til = lambda1*a + lambda1*q*b +lambda2*a - lambda2*q*b
 
+    [lamba_til - lambda2(a - q*b)]/(a + q*b) = [delta_lamba_til -lambda2(c-d)]/(c+ d)
+    lamba_til/(a + q*b) - delta_lamba_til/(c+ d) = lambda2(a - q*b)/(a + q*b) - lambda2(c-d)/(c+ d)
+    lamba_til/(a + q*b) - delta_lamba_til/(c+ d) = lambda2[(a - q*b)/(a + q*b) - (c-d)/(c+ d)]
+    [lamba_til/(a + q*b) - delta_lamba_til/(c+ d)]/[(a - q*b)/(a + q*b) - (c-d)/(c+ d)] = lambda2
+
+Try and make lambda2 less messy
+
+    [lamba_til/(a + q*b) - delta_lamba_til/(c+ d)]/[(a - q*b)/(a + q*b) - (c-d)/(c+ d)]
+
+Start with the denominator
+
+    1/[(a - q*b)/(a + q*b) - (c-d)/(c+ d)] = ((c + d) (a + bq))/(2 (ad - bcq)) 
+
+lambda2 becomes
+
+    lambda2 = [lamba_til(c + d) - delta_lamba_til(a + q*b)]/(2 (ad - bcq))
+    #from code
+    lambda2 = 0.5 * ((c + d) * lam_til - (a + b) * dlam_til)/(a*d - b*c)
+
+now solve for lambda2 interms of lambda1 to get lamda1 out
+
+    
