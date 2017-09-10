@@ -146,6 +146,9 @@ Next the lambda values get pass into
                 cc[kk] = 0.
         return cc
 
+The paper referenced is here: https://arxiv.org/pdf/1608.02582.pdf
+
+Perhaps a deeper explanation of why we can use CLove giving its (not super narrow) but relatively narrow: " The authors investigated three different neutron star (including hybrid star) equations of state with neutron star masses 1.2M≤M≤2M, and found that the relation is approximately universal to within ∼2%"
 
 
     
