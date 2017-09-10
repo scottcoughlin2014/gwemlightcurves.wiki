@@ -296,7 +296,26 @@ Let's check to mkae sure `calc_vej` and `calc_mej` are right
 
 https://arxiv.org/pdf/1708.07714.pdf Eq 3
 
-meje_fit = 10^-3[{a(M2/M1)^(1/3)*((1−2C1)/C1)+b(M2/M1)^n+c(1−M1/M∗1)}M∗1 + (1↔2) +d]
+    meje_fit = 10^-3[{a(M2/M1)^(1/3)*((1−2C1)/C1)+b(M2/M1)^n+c(1−M1/M∗1)}M∗1 + (1↔2) +d]
+    meje_fit = 10^-3[{a(M2/M1)^(1/3)*((1−2C1)/C1)+b(M2/M1)^n+c(1−M1/M∗1)}M∗1 + {a(M1/M2)^(1/3)*((1−2C2)/C2)+b(M1/M2)^n+c(1−M2/M∗2)}M∗2 +d]
+    meje_fit = 10^-3[aM∗1(M2/M1)^(1/3)*((1−2C1)/C1)+bM∗1(M2/M1)^n+cM∗1(1−M1/M∗1) + aM∗2(M1/M2)^(1/3)*((1−2C2)/C2)+bM∗2(M1/M2)^n+cM∗2(1−M2/M∗2) +d]
+    meje_fit = 10^-3[aM∗1(M2/M1)^(1/3)*((1−2C1)/C1)+ aM∗2(M1/M2)^(1/3)*((1−2C2)/C2) + bM∗1(M2/M1)^n + bM∗2(M1/M2)^n + cM∗1(1−M1/M∗1) + cM∗2(1−M2/M∗2) +d]
+
+    tmp1 = a[M∗1(M2/M1)^(1/3)*((1−2C1)/C1))+ M∗2(M1/M2)^(1/3)*((1−2C2)/C2))]
+    # Code: tmp1=a*((mb1*((m2/m1)**(1.0/3.0))*(1.0-2.0*c1)/c1)+(mb2*((m1/m2)**(1.0/3.0))*(1.0-2.0*c2)/c2))
+
+    tmp2 = bM∗1(M2/M1)^n + bM∗2(M1/M2)^n
+    # Code: tmp2=b*(mb1*((m2/m1)**n)+mb2*((m1/m2)**n))
+    tmp3 = cM∗1(1−M1/M∗1) + cM∗2(1−M2/M∗2)
+    # Code: tmp3=c*(mb1*(1.0-m1/mb1)+mb2*(1.0-m2/mb2))
+
+    meje_fit = 10^-3[tmp1 + tmp2 + tmp3 +d]
+    # Code: meje_fit=np.max([tmp1+tmp2+tmp3+d,0])/1000.0
+
+**APPROVED**
+
+    Eq 4: sqrt(v_rho^2 + v_z^2)
+
 
 
 
