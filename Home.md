@@ -318,8 +318,7 @@ Eq 2 from paper gives coefficients
 **APPROVED**
 
     Eq 4: sqrt(v_rho^2 + v_z^2)
-
-
+vρ=[a(M1M2)(1 +c C1)]+ (1↔2) +b.
 
 
 
