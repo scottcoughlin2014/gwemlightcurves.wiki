@@ -292,6 +292,13 @@ Fourth:
     def calc_vej(m1,c1,m2,c2):
         return np.sqrt(calc_vrho(m1,c1,m2,c2)**2.0+calc_vz(m1,c1,m2,c2)**2.0)
 
+Let's check to mkae sure `calc_vej` and `calc_mej` are right
+
+https://arxiv.org/pdf/1708.07714.pdf Eq 3
+
+meje_fit = 10^-3[{a(M2M1)1/3(1−2C1C1)+b(M2M1)n+c(1−M1M∗1)}M∗1+ (1↔2) +d]
+
+
 
 
     
