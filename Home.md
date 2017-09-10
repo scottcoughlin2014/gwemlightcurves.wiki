@@ -2,6 +2,14 @@ Welcome to the gwemlightcurves wiki!
 
 Reviewing: `run_parameterized_models_event.py`
 
+    data_out = lightcurve_utils.event(opts.dataDir,opts.name)
+    data_out["lambda1"], data_out["lambda2"] = tidal_lambda_from_tilde(data_out["m1"], data_out["m2"], data_out["lambdat"], data_out["dlambdat"])
+    mask = (data_out["lambda1"] < 0) | (data_out["lambda2"] < 0)
+    data_out = data_out[~mask]
+    print "Removing %d/%d due to negative lambdas"%(np.sum(~mask),len(mask))
+    data_out["c1"] = CLove(data_out["lambda1"])
+    data_out["c2"] = CLove(data_out["lambda2"])
+
 The first snippet of code to be reviewed is to make sure that the samples are being read correctly
 
     def read_posterior_samples(filename_samples):
@@ -155,6 +163,13 @@ Coefficients are successfully recovered from the paper
 
 The equation 78 is represented correctly here `cc = a0 + (a1 + a2*ll)*ll` and `np.log` is the natural log.
 
-If I may make a suggestion, as a number of lambda values are negative and 
+Next a random selection of 100 samples is used (from those samples with positive lambda1 and lambda2 values)
+
+    Nsamples = 100
+    idx = np.random.permutation(len(data_out["m1"]))
+    idx = idx[:Nsamples]
+    data_out = data_out[idx]
+
+**APPROVED**
 
     
