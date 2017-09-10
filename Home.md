@@ -1,11 +1,13 @@
 Welcome to the gwemlightcurves wiki!
 
+Reviewing: `run_parameterized_models_event.py`
+
 The first snippet of code to be reviewed is to make sure that the samples are being read correctly
 
-def read_posterior_samples(filename_samples):
+    def read_posterior_samples(filename_samples):
 
-    data_out = Table.read(filename_samples, format='ascii')
-    return data_out
+        data_out = Table.read(filename_samples, format='ascii')
+        return data_out
 
 **APPROVED**
 
