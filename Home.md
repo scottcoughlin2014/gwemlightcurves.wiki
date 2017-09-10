@@ -294,7 +294,7 @@ Fourth:
 
 Let's check to mkae sure `calc_vej` and `calc_mej` are right
 
-https://arxiv.org/pdf/1708.07714.pdf Eq 3
+https://arxiv.org/pdf/1612.03665.pdf Eq 1
 
     meje_fit = 10^-3[{a(M2/M1)^(1/3)*((1−2C1)/C1)+b(M2/M1)^n+c(1−M1/M∗1)}M∗1 + (1↔2) +d]
     meje_fit = 10^-3[{a(M2/M1)^(1/3)*((1−2C1)/C1)+b(M2/M1)^n+c(1−M1/M∗1)}M∗1 + {a(M1/M2)^(1/3)*((1−2C2)/C2)+b(M1/M2)^n+c(1−M2/M∗2)}M∗2 +d]
@@ -311,6 +311,9 @@ https://arxiv.org/pdf/1708.07714.pdf Eq 3
 
     meje_fit = 10^-3[tmp1 + tmp2 + tmp3 +d]
     # Code: meje_fit=np.max([tmp1+tmp2+tmp3+d,0])/1000.0
+
+Eq 2 from paper gives coefficients
+    a=−1.35695,  b= 6.11252,  c=−49.43355,  d= 16.1144,  n=−2.5484
 
 **APPROVED**
 
