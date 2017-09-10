@@ -9,6 +9,8 @@ Reviewing: `run_parameterized_models_event.py`
     print "Removing %d/%d due to negative lambdas"%(np.sum(~mask),len(mask))
     data_out["c1"] = CLove(data_out["lambda1"])
     data_out["c2"] = CLove(data_out["lambda2"])
+    data_out["mb1"] = EOSfit(data_out["m1"],data_out["c1"])
+    data_out["mb2"] = EOSfit(data_out["m2"],data_out["c2"])
 
 The first snippet of code to be reviewed is to make sure that the samples are being read correctly
 
@@ -163,15 +165,6 @@ Coefficients are successfully recovered from the paper
 
 The equation 78 is represented correctly here `cc = a0 + (a1 + a2*ll)*ll` and `np.log` is the natural log.
 
-Next a random selection of 100 samples is used (from those samples with positive lambda1 and lambda2 values)
-
-    Nsamples = 100
-    idx = np.random.permutation(len(data_out["m1"]))
-    idx = idx[:Nsamples]
-    data_out = data_out[idx]
-
-**APPROVED**
-
 Then calculate the baryonic mass from masses and CLove
 
     mb1 = EOSfit(m1,c1)
@@ -183,6 +176,15 @@ Then calculate the baryonic mass from masses and CLove
     def EOSfit(mns,c):
         mb = mns*(1 + 0.8857853174243745*c**1.2082383572002926)
         return mb
+
+**APPROVED**
+
+Next a random selection of 100 samples is used (from those samples with positive lambda1 and lambda2 values)
+
+    Nsamples = 100
+    idx = np.random.permutation(len(data_out["m1"]))
+    idx = idx[:Nsamples]
+    data_out = data_out[idx]
 
 **APPROVED**
 
