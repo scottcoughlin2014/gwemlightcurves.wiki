@@ -129,10 +129,10 @@ Next the lambda values get pass into
 
     def CLove(lmbda):
         """
-    Compactness-Love relation for neutron stars from Eq. (78) of Yagi and Yunes, Phys. Rep. 681, 1 (2017), using the YY coefficients and capping the compactness at the Buchdahl limit of 4/9 = 0.44... (since the fit diverges as lambda \to 0). We also cap the compactness at zero, since it becomes negative for large lambda, though these lambdas are so large that they are unlikely to be encountered in practice. In both cases, we raise an error if it runs up against either of the bounds.
+        Compactness-Love relation for neutron stars from Eq. (78) of Yagi and Yunes, Phys. Rep. 681, 1 (2017), using the YY coefficients and capping the compactness at the Buchdahl limit of 4/9 = 0.44... (since the fit diverges as lambda \to 0). We also cap the compactness at zero, since it becomes negative for large lambda, though these lambdas are so large that they are unlikely to be encountered in practice. In both cases, we raise an error if it runs up against either of the bounds.
 
-    Input: Dimensionless quadrupolar tidal deformability lmbda
-    Output: Compactness (mass over radius, in geometrized units, so the result is dimensionless)
+        Input: Dimensionless quadrupolar tidal deformability lmbda
+        Output: Compactness (mass over radius, in geometrized units, so the result is dimensionless)
         """
 
         # Give coefficients
@@ -145,13 +145,13 @@ Next the lambda values get pass into
         ll = np.log(lmbda)
         cc = a0 + (a1 + a2*ll)*ll
 
-        for kk in np.arange(len(cc)):
-            if cc[kk] > 4./9.:
-                print("Warning: Returned a compactness of 4/9 = 0.44... though the fit gives a compactness of %f for the input value of lambda = %f"%(cc[kk], lmbda[kk]))
-                cc[kk] = 4./9.
-            elif cc[kk] < 0.:
-                print("Warning: Returned a compactness of 0. though the fit gives a compactness of %f for the input value of lambda = %f"%(cc[kk], lmbda[kk]))
-                cc[kk] = 0.
+        if (cc > 4./9.).any():
+            print("Warning: Returned compactnesses > 4/9 = 0.44 ... setting = 4/9")
+            cc[cc > 4./9.] = 4./9.
+        if (cc < 0.).any():
+            print("Warning: Returned compactnesses < 0 ... setting = 0.")
+            cc[cc < 0.0] = 0.0
+
         return cc
 
 The paper referenced is here: https://arxiv.org/pdf/1608.02582.pdf
