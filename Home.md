@@ -2,29 +2,14 @@ Welcome to the gwemlightcurves wiki!
 
 The first snippet of code to be reviewed is to make sure that the samples are being read correctly
 
-    def read_posterior_samples(filename_samples):
+def read_posterior_samples(filename_samples):
 
-        data_out = {}
-        lines = [line.rstrip('\n') for line in open(filename_samples)]
-        data = np.loadtxt(filename_samples,skiprows=1)
-        line = lines[0]
-        params = line.split("\t")
-        params = filter(None, params)
+    data_out = Table.read(filename_samples, format='ascii')
+    return data_out
 
-        for ii in xrange(len(params)):
-            param = params[ii]
+**APPROVED**
 
-            data_out[param] = data[:,ii]
-
-I propose to change the reading of the data to as follows
-
-    def read_posterior_samples(filename_samples):
-
-        from astropy.table import Table
-        data_out = Table.read(filename_samples, format='ascii')
-        return data_out
-
-next is to make sure the transformation of the parameters in data_out into `lamba1` and `lambda2` values is correct
+Next is to make sure the transformation of the parameters in data_out into `lamba1` and `lambda2` values is correct
 
     def tidal_lambda_from_tilde(mass1, mass2, lam_til, dlam_til):
         """
@@ -44,7 +29,10 @@ next is to make sure the transformation of the parameters in data_out into `lamb
  
         return data_out
 
-This function is already in lalsuite https://versions.ligo.org/cgit/lalsuite/tree/lalinference/python/lalinference/rapid_pe/lalsimutils.py#n787
+This function is already in lalsuite 
+
+https://versions.ligo.org/cgit/lalsuite/tree/lalinference/python/lalinference/rapid_pe/lalsimutils.py#n787
+
 Looking at https://journals.aps.org/prd/pdf/10.1103/PhysRevD.89.103012
 
 According to equation 5:
@@ -126,11 +114,7 @@ now solve for lambda2 in terms of lambda1 to get lamda1 out
      lamda1 =  0.5 * ((c - d) * lam_til - (a - b) * dlam_til)/(b*c - a*d)
 
 **APPROVED**
-    
 
-    
-    
 
-Reduce again
 
     
