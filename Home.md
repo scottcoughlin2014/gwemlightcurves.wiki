@@ -172,4 +172,124 @@ Next a random selection of 100 samples is used (from those samples with positive
 
 **APPROVED**
 
+Then calculate the baryonic mass from masses and CLove
+
+    mb1 = EOSfit(m1,c1)
+    mb2 = EOSfit(m2,c2)
+
+# Equation to relate EOS and neutron star mass to Baryonic mass
+# Eq 8: https://arxiv.org/pdf/1708.07714.pdf
+
+    def EOSfit(mns,c):
+        mb = mns*(1 + 0.8857853174243745*c**1.2082383572002926)
+        return mb
+
+**APPROVED**
+
+Feed this info through 4 different model
+
+    if opts.model == "BHNS":
+            mej[ii], vej[ii] = bhns_model(q,chi_eff,mns,mb,c)
+    elif opts.model == "BNS":
+            mej[ii], vej[ii] = bns_model(m1,mb1,c1,m2,mb2,c2)
+    elif opts.model == "Blue":
+            mej[ii], vej[ii] = blue_model(m1,mb1,c1,m2,mb2,c2)
+    elif opts.model == "Arnett":
+            mej[ii], vej[ii] = arnett_model(m1,mb1,c1,m2,mb2,c2)
+
+Let's take these functions
+First:
+
+    def bhns_model(q,chi_eff,mns,mb,c):
+
+        meje = BHNSKilonovaLightcurve.calc_meje(q,chi_eff,c,mb,mns)
+        vave = BHNSKilonovaLightcurve.calc_vave(q)
+
+        return meje, vave
+
+Second:
+
+    def bns_model(m1,mb1,c1,m2,mb2,c2):
+
+        mej = BNSKilonovaLightcurve.calc_meje(m1,mb1,c1,m2,mb2,c2)
+        vej = BNSKilonovaLightcurve.calc_vej(m1,c1,m2,c2)
+
+        return mej, vej
+
+    def calc_meje(m1,mb1,c1,m2,mb2,c2):
+
+        a= -1.35695
+        b=  6.11252
+        c=-49.43355
+        d=  16.1144
+        n=  -2.5484
+
+        tmp1=a*((mb1*((m2/m1)**(1.0/3.0))*(1.0-2.0*c1)/c1)+(mb2*((m1/m2)**(1.0/3.0))*(1.0-2.0*c2)/c2))
+        tmp2=b*(mb1*((m2/m1)**n)+mb2*((m1/m2)**n))
+        tmp3=c*(mb1*(1.0-m1/mb1)+mb2*(1.0-m2/mb2))
+
+        meje_fit=np.max([tmp1+tmp2+tmp3+d,0])/1000.0
+
+        return meje_fit
+
+    def calc_vej(m1,c1,m2,c2):
+        return np.sqrt(calc_vrho(m1,c1,m2,c2)**2.0+calc_vz(m1,c1,m2,c2)**2.0)
+
+Third:
+
+    def blue_model(m1,mb1,c1,m2,mb2,c2):
+
+        mej = BlueKilonovaLightcurve.calc_meje(m1,mb1,c1,m2,mb2,c2)
+        vej = BlueKilonovaLightcurve.calc_vej(m1,c1,m2,c2)
+
+        return mej, vej
+
+    def calc_meje(m1,mb1,c1,m2,mb2,c2):
+
+        a= -1.35695
+        b=  6.11252
+        c=-49.43355
+        d=  16.1144
+        n=  -2.5484
+
+        tmp1=a*((mb1*((m2/m1)**(1.0/3.0))*(1.0-2.0*c1)/c1)+(mb2*((m1/m2)**(1.0/3.0))*(1.0-2.0*c2)/c2))
+        tmp2=b*(mb1*((m2/m1)**n)+mb2*((m1/m2)**n))
+        tmp3=c*(mb1*(1.0-m1/mb1)+mb2*(1.0-m2/mb2))
+
+        meje_fit=np.max([tmp1+tmp2+tmp3+d,0])/1000.0
+        return meje_fit
+
+    def calc_vej(m1,c1,m2,c2):
+        return np.sqrt(calc_vrho(m1,c1,m2,c2)**2.0+calc_vz(m1,c1,m2,c2)**2.0)
+
+
+Fourth:
+
+    def arnett_model(m1,mb1,c1,m2,mb2,c2):
+
+        mej = ArnettKilonovaLightcurve.calc_meje(m1,mb1,c1,m2,mb2,c2)
+        vej = ArnettKilonovaLightcurve.calc_vej(m1,c1,m2,c2)
+        return mej, vej
+
+    def calc_meje(m1,mb1,c1,m2,mb2,c2):
+
+        a= -1.35695
+        b=  6.11252
+        c=-49.43355
+        d=  16.1144
+        n=  -2.5484
+
+        tmp1=a*((mb1*((m2/m1)**(1.0/3.0))*(1.0-2.0*c1)/c1)+(mb2*((m1/m2)**(1.0/3.0))*(1.0-2.0*c2)/c2))
+        tmp2=b*(mb1*((m2/m1)**n)+mb2*((m1/m2)**n))
+        tmp3=c*(mb1*(1.0-m1/mb1)+mb2*(1.0-m2/mb2))
+
+        meje_fit=np.max([tmp1+tmp2+tmp3+d,0])/1000.0
+
+        return meje_fit
+
+    def calc_vej(m1,c1,m2,c2):
+        return np.sqrt(calc_vrho(m1,c1,m2,c2)**2.0+calc_vz(m1,c1,m2,c2)**2.0)
+
+
+
     
