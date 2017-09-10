@@ -82,13 +82,20 @@ Equation 6:
 
     delta_lamba_til = c(lambda1+lambda2)+ d(lambda1-lambda2)]
 
-Two questions two unknowns
+Two equations two unknowns
 Equation 5:
 
     lamba_til = a*(lambda1+lambda2)+ q*b*(lambda1-lambda2)]
     lamba_til = lambda1*a + lambda1*q*b +lambda2*a - lambda2*q*b
+    lamba_til = lambda1(a + q*b) +lambda2(a - q*b)
+    [lamba_til - lambda2(a - q*b)]/(a + q*b) = lambda1
     
 Equation 6:
 
     delta_lamba_til = c(lambda1+lambda2)+ d(lambda1-lambda2)]
+    delta_lamba_til = lambda1(c+ d) +lambda2(c-d)
+    [delta_lamba_til -lambda2(c-d)]/(c+ d) = lambda1
+
+Substitute
+    lamba_til = lambda1*a + lambda1*q*b +lambda2*a - lambda2*q*b
 
