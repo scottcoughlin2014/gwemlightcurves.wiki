@@ -1,4 +1,4 @@
-Welcome to the gwemlightcurves wiki!
+Welcome to the gwemlightcurves review wiki!
 
 Reviewing: `run_parameterized_models_event.py`
 
