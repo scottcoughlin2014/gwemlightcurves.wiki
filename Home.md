@@ -123,8 +123,14 @@ now solve for lambda2 in terms of lambda1 to get lamda1 out
     [lamba_til- lambda1(a + b)]/(a-b) = lambda2   
     lamba_til- lambda1(a + b)= (a-b)[lamba_til(c + d) - delta_lamba_til(a + b)]/(2 (ad - bc))
     lamba_til- lambda1(a + b)= (1/2)[lamba_til(a-b)(c + d)/((ad - bc)) - delta_lamba_til(a-b)(a + b)/((ad - bc))]
-    lambda1 = (1/2)[lamba_til(a-b)(c + d)/(-(a + b)(ad - bc)) - delta_lamba_til(a-b)(a + b)/(-(a + b)(ad - bc))] + lamba_til/(a+b)
-    lambda1 = (1/2)[lamba_til(a-b)(c + d)- delta_lamba_til(a-b)(a + b)/(-(a + b)(ad - bc))] + lamba_til/(a+b)
+    lambda1 = (1/2)[lamba_til(a-b)(c + d)/(-(a + b)(ad - bc)) - delta_lamba_til(a-b)(a + b)/(-(a + b)(ad - bc))] - lamba_til/-(a+b)
+    lambda1 = (1/2)[[lamba_til(a-b)(c + d)- delta_lamba_til(a-b)(a + b)]/(-(a + b)(ad - bc))] - (1/2)(ad - bc)lamba_til/(-(1/2)(a+b)(ad - bc))
+    lambda1 = [lamba_til(a-b)(c + d) + (1/2)(bc - ad)lamba_til - delta_lamba_til(a-b)(a + b) ]/(2(a + b)(bc - ad))]
+    lambda1 = [lamba_til[(a-b)(c + d) + (1/2)(bc - ad)] - delta_lamba_til(a-b)(a + b) ]/(2(a + b)(bc - ad))]
+    
+    
+    
+    
     
 
 Reduce again
