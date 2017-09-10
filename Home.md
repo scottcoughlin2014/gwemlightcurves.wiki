@@ -148,7 +148,13 @@ Next the lambda values get pass into
 
 The paper referenced is here: https://arxiv.org/pdf/1608.02582.pdf
 
-Perhaps a deeper explanation of why we can use CLove giving its (not super narrow) but relatively narrow: " The authors investigated three different neutron star (including hybrid star) equations of state with neutron star masses 1.2M≤M≤2M, and found that the relation is approximately universal to within ∼2%"
+Perhaps a deeper explanation of why we can use CLove given its first (not super narrow) but relatively narrow application: " The authors investigated three different neutron star (including hybrid star) equations of state with neutron star masses 1.2M≤M≤2M, and found that the relation is approximately universal to within ∼2%" and in this paper "Using the wider set of equations of state considered in this review....The maximum difference for the neutron star sequence is 6.5%" with the coefficients used here.
 
+Coefficients are successfully recovered from the paper
+`aYY0= 0.360, aYY1=−0.0355 and aYY2 = 0.000705`
+
+The equation 78 is represented correctly here `cc = a0 + (a1 + a2*ll)*ll` and `np.log` is the natural log.
+
+If I may make a suggestion, as a number of lambda values are negative and 
 
     
