@@ -317,8 +317,44 @@ Eq 2 from paper gives coefficients
 
 **APPROVED**
 
-    Eq 4: sqrt(v_rho^2 + v_z^2)
-vρ=[a(M1M2)(1 +c C1)]+ (1↔2) +b.
+    v_ej = sqrt(v_p^2 + v_z^2) (Eq 9)
+    # Code = np.sqrt(calc_vrho(m1,c1,m2,c2)**2.0+calc_vz(m1,c1,m2,c2)**2.0)
+
+**APPROVED**
+
+Now check calc of `v_p` and `v_z`
+
+    v_ρ=[a(M1M2)(1 +c C1)]+ (1↔2) +b (Eq 5)
+    v_z=[a(M1M2)(1 +c C1)]+ (1↔2) +b (Eq 7)
+
+Note `v_p` and `v_z` use the same expression but different coefficients.
+
+    v_ρ=[a(M1M2)(1 +c C1)]+ [a(M2M1)(1 +c C2)] +b (Eq 5)
+    #Code a*((m1/m2)*(1.0+c*c1)+(m2/m1)*(1.0+c*c2))+b
+    v_z=[a(M1M2)(1 +c C1)]+ [a(M2M1)(1 +c C2)] +b (Eq 7)
+    # Code a*((m1/m2)*(1.0+c*c1)+(m2/m1)*(1.0+c*c2))+b
+
+**APPROVED**
+
+Coefficients for v_p taken from Eq 6
+
+    a=−0.219479,  b= 0.444836,  c=−2.67385
+    # Code
+    a=-0.219479
+    b=0.444836
+    c=-2.67385
+
+**APPROVED**
+
+Coefficients for v_z taken from Eq 8
+
+    a=−0.315585,  b=0.63808,  c=−1.00757
+    # Code
+    a=-0.315585
+    b=0.63808
+    c=-1.00757
+
+**APPROVED**
 
 
 
