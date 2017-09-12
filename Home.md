@@ -298,8 +298,11 @@ Let's check to mkae sure `calc_vej` and `calc_mej` are right
 https://arxiv.org/pdf/1612.03665.pdf Eq 1
 
     meje_fit = 10^-3[{a(M2/M1)^(1/3)*((1−2C1)/C1)+b(M2/M1)^n+c(1−M1/M∗1)}M∗1 + (1↔2) +d]
+    # Fill the (1↔2) part
     meje_fit = 10^-3[{a(M2/M1)^(1/3)*((1−2C1)/C1)+b(M2/M1)^n+c(1−M1/M∗1)}M∗1 + {a(M1/M2)^(1/3)*((1−2C2)/C2)+b(M1/M2)^n+c(1−M2/M∗2)}M∗2 +d]
+    # Distribute in M∗1 and M∗2
     meje_fit = 10^-3[aM∗1(M2/M1)^(1/3)*((1−2C1)/C1)+bM∗1(M2/M1)^n+cM∗1(1−M1/M∗1) + aM∗2(M1/M2)^(1/3)*((1−2C2)/C2)+bM∗2(M1/M2)^n+cM∗2(1−M2/M∗2) +d]
+    # Rearrange to group things together
     meje_fit = 10^-3[aM∗1(M2/M1)^(1/3)*((1−2C1)/C1)+ aM∗2(M1/M2)^(1/3)*((1−2C2)/C2) + bM∗1(M2/M1)^n + bM∗2(M1/M2)^n + cM∗1(1−M1/M∗1) + cM∗2(1−M2/M∗2) +d]
 
     tmp1 = a[M∗1(M2/M1)^(1/3)*((1−2C1)/C1))+ M∗2(M1/M2)^(1/3)*((1−2C2)/C2))]
