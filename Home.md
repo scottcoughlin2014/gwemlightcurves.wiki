@@ -23,6 +23,7 @@ The first snippet of code to be reviewed is to make sure that the samples are be
 
 Next is to make sure the transformation of the parameters in data_out into `lamba1` and `lambda2` values is correct
 
+
     def tidal_lambda_from_tilde(mass1, mass2, lam_til, dlam_til):
         """
         Determine physical lambda parameters from effective parameters.
@@ -38,8 +39,8 @@ Next is to make sure the transformation of the parameters in data_out into `lamb
 
         lambda1 = 0.5 * ((c - d) * lam_til - (a - b) * dlam_til)/(b*c - a*d)
         lambda2 = 0.5 * ((c + d) * lam_til - (a + b) * dlam_til)/(a*d - b*c)
- 
-        return data_out
+
+    return lambda1, lambda2
 
 This function is already in lalsuite 
 
@@ -355,7 +356,3 @@ Coefficients for v_z taken from Eq 8
     c=-1.00757
 
 **APPROVED**
-
-
-
-    
