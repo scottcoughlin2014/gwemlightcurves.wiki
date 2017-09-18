@@ -2,15 +2,17 @@ Welcome to the gwemlightcurves review wiki!
 
 Reviewing: `run_parameterized_models_event.py`
 
-    data_out = lightcurve_utils.event(opts.dataDir,opts.name)
-    data_out["lambda1"], data_out["lambda2"] = tidal_lambda_from_tilde(data_out["m1"], data_out["m2"], data_out["lambdat"], data_out["dlambdat"])
-    mask = (data_out["lambda1"] < 0) | (data_out["lambda2"] < 0)
-    data_out = data_out[~mask]
-    print "Removing %d/%d due to negative lambdas"%(np.sum(~mask),len(mask))
-    data_out["c1"] = CLove(data_out["lambda1"])
-    data_out["c2"] = CLove(data_out["lambda2"])
-    data_out["mb1"] = EOSfit(data_out["m1"],data_out["c1"])
-    data_out["mb2"] = EOSfit(data_out["m2"],data_out["c2"])
+    samples = KNTable.read_samples(opts.posterior_samples)
+
+    print "m1: %.5f +-%.5f"%(np.mean(samples["m1"]),np.std(samples["m1"]))
+    print "m2: %.5f +-%.5f"%(np.mean(samples["m2"]),np.std(samples["m2"]))
+
+    # Calc lambdas
+    samples = samples.calc_tidal_lambda(remove_negative_lambda=True)
+    # Calc compactness
+    samples = samples.calc_compactness()
+    # Calc baryonic mass
+    samples = samples.calc_baryonic_mass()
 
 The first snippet of code to be reviewed is to make sure that the samples are being read correctly
 
