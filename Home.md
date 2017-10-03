@@ -2,6 +2,7 @@ Welcome to the gwemlightcurves review wiki!
 
 Reviewing: `run_parameterized_models_event.py`
 
+```python
     samples = KNTable.read_samples(opts.posterior_samples)
 
     print "m1: %.5f +-%.5f"%(np.mean(samples["m1"]),np.std(samples["m1"]))
@@ -13,6 +14,7 @@ Reviewing: `run_parameterized_models_event.py`
     samples = samples.calc_compactness()
     # Calc baryonic mass
     samples = samples.calc_baryonic_mass()
+```
 
 The first snippet of code to be reviewed is to make sure that the samples are being read correctly
 
