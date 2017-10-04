@@ -1,3 +1,5 @@
+- [Introduction](#introduction)
+
 # Introduction
 
 Welcome to the gwemlightcurves review wiki!
