@@ -7,7 +7,7 @@
   - [Calculating Mass Ejecta and Velocity of Ejecta from Fits](#Calculating-Mass-Ejecta-and-Velocity-of-Ejecta-from-Fits)
     - [Calculating Mass Ejecta](#Calculating-Mass-Ejecta)
     - [Calculating Velocity of Ejecta](#Calculating-Velocity-of-Ejecta)
-  - [Light Curves](#Light Curves)
+  - [Light Curves](#Light-Curves)
     - [Metzger](#Metzger)
     - [WoKo](#WoKo)
     - [Dietrich and Uljevic](#Dietrich-and-Uljevic)
