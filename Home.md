@@ -44,7 +44,7 @@ if 'lam_tilde' in list(data_out.columns):
 
 **APPROVED**
 
-Next is to make sure the transformation of the parameters in data_out into `lamba1` and `lambda2` values is correct
+Next is to make sure the transformation of the parameters in data_out into `lamba1` and `lambda2` values is correct [code](https://gwemlightcurves.github.io/api/gwemlightcurves.KNModels.table.html#gwemlightcurves.KNModels.table.tidal_lambda_from_tilde)
 
 
     def tidal_lambda_from_tilde(mass1, mass2, lam_til, dlam_til):
@@ -151,7 +151,7 @@ now solve for lambda2 in terms of lambda1 to get lamda1 out
 
 **APPROVED**
 
-Next the lambda values get pass into
+Next the lambda values get pass into [code](https://gwemlightcurves.github.io/api/gwemlightcurves.KNModels.table.html#gwemlightcurves.KNModels.table.CLove)
 
     def CLove(lmbda):
         """
@@ -194,8 +194,10 @@ Then calculate the baryonic mass from masses and CLove
     mb1 = EOSfit(m1,c1)
     mb2 = EOSfit(m2,c2)
 
-# Equation to relate EOS and neutron star mass to Baryonic mass
+# Equation to relate EOS and neutron star mass to Baryonic mass [code](https://gwemlightcurves.github.io/api/gwemlightcurves.KNModels.table.html#gwemlightcurves.KNModels.table.EOSfit)
+
 # Eq 8: https://arxiv.org/pdf/1708.07714.pdf
+
 
     def EOSfit(mns,c):
         mb = mns*(1 + 0.8857853174243745*c**1.2082383572002926)
@@ -203,182 +205,90 @@ Then calculate the baryonic mass from masses and CLove
 
 **APPROVED**
 
-Next a random selection of 100 samples is used (from those samples with positive lambda1 and lambda2 values)
+Now that we have correctly calculated Baryonic Mass and compactness from fits to give us a EoS agnostic values, we calculate the Mass Ejecta and Velocity of Mass Ejecta from fits in order to feed into the light curves models.
 
-    Nsamples = 100
-    idx = np.random.permutation(len(data_out["m1"]))
-    idx = idx[:Nsamples]
-    data_out = data_out[idx]
+We need to check `calc_vej` [code](https://gwemlightcurves.github.io/api/gwemlightcurves.EjectaFits.DiUj2017.html#gwemlightcurves.EjectaFits.DiUj2017.calc_vej) and `calc_mej` [code](https://gwemlightcurves.github.io/api/gwemlightcurves.EjectaFits.DiUj2017.html#gwemlightcurves.EjectaFits.DiUj2017.calc_meje) are right:
 
-**APPROVED**
+Mass ejecta is calculated from Tim Dietrich and Maximiliano Ujevic
 
-Feed this info through 4 different model
+https://arxiv.org/pdf/1612.03665.pdf#equation.3.1
 
-    if opts.model == "BHNS":
-            mej[ii], vej[ii] = bhns_model(q,chi_eff,mns,mb,c)
-    elif opts.model == "BNS":
-            mej[ii], vej[ii] = bns_model(m1,mb1,c1,m2,mb2,c2)
-    elif opts.model == "Blue":
-            mej[ii], vej[ii] = blue_model(m1,mb1,c1,m2,mb2,c2)
-    elif opts.model == "Arnett":
-            mej[ii], vej[ii] = arnett_model(m1,mb1,c1,m2,mb2,c2)
+```python
+meje_fit = 10^-3[{a(M2/M1)^(1/3)*((1−2C1)/C1)+b(M2/M1)^n+c(1−M1/M∗1)}M∗1 + (1↔2) +d]
+# Fill the (1↔2) part
+meje_fit = 10^-3[{a(M2/M1)^(1/3)*((1−2C1)/C1)+b(M2/M1)^n+c(1−M1/M∗1)}M∗1 + {a(M1/M2)^(1/3)*((1−2C2)/C2)+b(M1/M2)^n+c(1−M2/M∗2)}M∗2 +d]
+# Distribute in M∗1 and M∗2
+meje_fit = 10^-3[aM∗1(M2/M1)^(1/3)*((1−2C1)/C1)+bM∗1(M2/M1)^n+cM∗1(1−M1/M∗1) + aM∗2(M1/M2)^(1/3)*((1−2C2)/C2)+bM∗2(M1/M2)^n+cM∗2(1−M2/M∗2) +d]
+# Rearrange to group things together
+meje_fit = 10^-3[aM∗1(M2/M1)^(1/3)*((1−2C1)/C1)+ aM∗2(M1/M2)^(1/3)*((1−2C2)/C2) + bM∗1(M2/M1)^n + bM∗2(M1/M2)^n + cM∗1(1−M1/M∗1) + cM∗2(1−M2/M∗2) +d]
 
-Let's take these functions
-First:
+tmp1 = a[M∗1(M2/M1)^(1/3)*((1−2C1)/C1))+ M∗2(M1/M2)^(1/3)*((1−2C2)/C2))]
+# Code: tmp1=a*((mb1*((m2/m1)**(1.0/3.0))*(1.0-2.0*c1)/c1)+(mb2*((m1/m2)**(1.0/3.0))*(1.0-2.0*c2)/c2))
 
-    def bhns_model(q,chi_eff,mns,mb,c):
+tmp2 = bM∗1(M2/M1)^n + bM∗2(M1/M2)^n
+# Code: tmp2=b*(mb1*((m2/m1)**n)+mb2*((m1/m2)**n))
+tmp3 = cM∗1(1−M1/M∗1) + cM∗2(1−M2/M∗2)
+# Code: tmp3=c*(mb1*(1.0-m1/mb1)+mb2*(1.0-m2/mb2))
 
-        meje = BHNSKilonovaLightcurve.calc_meje(q,chi_eff,c,mb,mns)
-        vave = BHNSKilonovaLightcurve.calc_vave(q)
+meje_fit = 10^-3[tmp1 + tmp2 + tmp3 +d]
+# Code: meje_fit=np.max([tmp1+tmp2+tmp3+d,0])/1000.0
+```
 
-        return meje, vave
+https://arxiv.org/pdf/1612.03665.pdf#equation.3.2
 
-Second:
-
-    def bns_model(m1,mb1,c1,m2,mb2,c2):
-
-        mej = BNSKilonovaLightcurve.calc_meje(m1,mb1,c1,m2,mb2,c2)
-        vej = BNSKilonovaLightcurve.calc_vej(m1,c1,m2,c2)
-
-        return mej, vej
-
-    def calc_meje(m1,mb1,c1,m2,mb2,c2):
-
-        a= -1.35695
-        b=  6.11252
-        c=-49.43355
-        d=  16.1144
-        n=  -2.5484
-
-        tmp1=a*((mb1*((m2/m1)**(1.0/3.0))*(1.0-2.0*c1)/c1)+(mb2*((m1/m2)**(1.0/3.0))*(1.0-2.0*c2)/c2))
-        tmp2=b*(mb1*((m2/m1)**n)+mb2*((m1/m2)**n))
-        tmp3=c*(mb1*(1.0-m1/mb1)+mb2*(1.0-m2/mb2))
-
-        meje_fit=np.max([tmp1+tmp2+tmp3+d,0])/1000.0
-
-        return meje_fit
-
-    def calc_vej(m1,c1,m2,c2):
-        return np.sqrt(calc_vrho(m1,c1,m2,c2)**2.0+calc_vz(m1,c1,m2,c2)**2.0)
-
-Third:
-
-    def blue_model(m1,mb1,c1,m2,mb2,c2):
-
-        mej = BlueKilonovaLightcurve.calc_meje(m1,mb1,c1,m2,mb2,c2)
-        vej = BlueKilonovaLightcurve.calc_vej(m1,c1,m2,c2)
-
-        return mej, vej
-
-    def calc_meje(m1,mb1,c1,m2,mb2,c2):
-
-        a= -1.35695
-        b=  6.11252
-        c=-49.43355
-        d=  16.1144
-        n=  -2.5484
-
-        tmp1=a*((mb1*((m2/m1)**(1.0/3.0))*(1.0-2.0*c1)/c1)+(mb2*((m1/m2)**(1.0/3.0))*(1.0-2.0*c2)/c2))
-        tmp2=b*(mb1*((m2/m1)**n)+mb2*((m1/m2)**n))
-        tmp3=c*(mb1*(1.0-m1/mb1)+mb2*(1.0-m2/mb2))
-
-        meje_fit=np.max([tmp1+tmp2+tmp3+d,0])/1000.0
-        return meje_fit
-
-    def calc_vej(m1,c1,m2,c2):
-        return np.sqrt(calc_vrho(m1,c1,m2,c2)**2.0+calc_vz(m1,c1,m2,c2)**2.0)
-
-
-Fourth:
-
-    def arnett_model(m1,mb1,c1,m2,mb2,c2):
-
-        mej = ArnettKilonovaLightcurve.calc_meje(m1,mb1,c1,m2,mb2,c2)
-        vej = ArnettKilonovaLightcurve.calc_vej(m1,c1,m2,c2)
-        return mej, vej
-
-    def calc_meje(m1,mb1,c1,m2,mb2,c2):
-
-        a= -1.35695
-        b=  6.11252
-        c=-49.43355
-        d=  16.1144
-        n=  -2.5484
-
-        tmp1=a*((mb1*((m2/m1)**(1.0/3.0))*(1.0-2.0*c1)/c1)+(mb2*((m1/m2)**(1.0/3.0))*(1.0-2.0*c2)/c2))
-        tmp2=b*(mb1*((m2/m1)**n)+mb2*((m1/m2)**n))
-        tmp3=c*(mb1*(1.0-m1/mb1)+mb2*(1.0-m2/mb2))
-
-        meje_fit=np.max([tmp1+tmp2+tmp3+d,0])/1000.0
-
-        return meje_fit
-
-    def calc_vej(m1,c1,m2,c2):
-        return np.sqrt(calc_vrho(m1,c1,m2,c2)**2.0+calc_vz(m1,c1,m2,c2)**2.0)
-
-Let's check to mkae sure `calc_vej` and `calc_mej` are right
-
-https://arxiv.org/pdf/1612.03665.pdf Eq 1
-
-    meje_fit = 10^-3[{a(M2/M1)^(1/3)*((1−2C1)/C1)+b(M2/M1)^n+c(1−M1/M∗1)}M∗1 + (1↔2) +d]
-    # Fill the (1↔2) part
-    meje_fit = 10^-3[{a(M2/M1)^(1/3)*((1−2C1)/C1)+b(M2/M1)^n+c(1−M1/M∗1)}M∗1 + {a(M1/M2)^(1/3)*((1−2C2)/C2)+b(M1/M2)^n+c(1−M2/M∗2)}M∗2 +d]
-    # Distribute in M∗1 and M∗2
-    meje_fit = 10^-3[aM∗1(M2/M1)^(1/3)*((1−2C1)/C1)+bM∗1(M2/M1)^n+cM∗1(1−M1/M∗1) + aM∗2(M1/M2)^(1/3)*((1−2C2)/C2)+bM∗2(M1/M2)^n+cM∗2(1−M2/M∗2) +d]
-    # Rearrange to group things together
-    meje_fit = 10^-3[aM∗1(M2/M1)^(1/3)*((1−2C1)/C1)+ aM∗2(M1/M2)^(1/3)*((1−2C2)/C2) + bM∗1(M2/M1)^n + bM∗2(M1/M2)^n + cM∗1(1−M1/M∗1) + cM∗2(1−M2/M∗2) +d]
-
-    tmp1 = a[M∗1(M2/M1)^(1/3)*((1−2C1)/C1))+ M∗2(M1/M2)^(1/3)*((1−2C2)/C2))]
-    # Code: tmp1=a*((mb1*((m2/m1)**(1.0/3.0))*(1.0-2.0*c1)/c1)+(mb2*((m1/m2)**(1.0/3.0))*(1.0-2.0*c2)/c2))
-
-    tmp2 = bM∗1(M2/M1)^n + bM∗2(M1/M2)^n
-    # Code: tmp2=b*(mb1*((m2/m1)**n)+mb2*((m1/m2)**n))
-    tmp3 = cM∗1(1−M1/M∗1) + cM∗2(1−M2/M∗2)
-    # Code: tmp3=c*(mb1*(1.0-m1/mb1)+mb2*(1.0-m2/mb2))
-
-    meje_fit = 10^-3[tmp1 + tmp2 + tmp3 +d]
-    # Code: meje_fit=np.max([tmp1+tmp2+tmp3+d,0])/1000.0
-
-Eq 2 from paper gives coefficients
     a=−1.35695,  b= 6.11252,  c=−49.43355,  d= 16.1144,  n=−2.5484
 
 **APPROVED**
 
-    v_ej = sqrt(v_p^2 + v_z^2) (Eq 9)
-    # Code = np.sqrt(calc_vrho(m1,c1,m2,c2)**2.0+calc_vz(m1,c1,m2,c2)**2.0)
+Now we look at the velocity of the ejecta also calculated from
+
+https://arxiv.org/pdf/1612.03665.pdf#equation.3.9
+
+```python
+v_ej = sqrt(v_p^2 + v_z^2) (Eq 9)
+# Code = np.sqrt(calc_vrho(m1,c1,m2,c2)**2.0+calc_vz(m1,c1,m2,c2)**2.0)
+```
 
 **APPROVED**
 
-Now check calc of `v_p` and `v_z`
+Now check calc of `v_p` [code](https://gwemlightcurves.github.io/api/gwemlightcurves.EjectaFits.DiUj2017.html#gwemlightcurves.EjectaFits.DiUj2017.calc_vrho) and `v_z` [code](https://gwemlightcurves.github.io/api/gwemlightcurves.EjectaFits.DiUj2017.html#gwemlightcurves.EjectaFits.DiUj2017.calc_vz)
 
-    v_ρ=[a(M1M2)(1 +c C1)]+ (1↔2) +b (Eq 5)
-    v_z=[a(M1M2)(1 +c C1)]+ (1↔2) +b (Eq 7)
+v_p = https://arxiv.org/pdf/1612.03665.pdf#equation.3.5
+
+v_z = https://arxiv.org/pdf/1612.03665.pdf#equation.3.7
+
+```python
+v_ρ=[a(M1M2)(1 +c C1)]+ (1↔2) +b (Eq 5)
+v_z=[a(M1M2)(1 +c C1)]+ (1↔2) +b (Eq 7)
+```
 
 Note `v_p` and `v_z` use the same expression but different coefficients.
 
-    v_ρ=[a(M1M2)(1 +c C1)]+ [a(M2M1)(1 +c C2)] +b (Eq 5)
-    #Code a*((m1/m2)*(1.0+c*c1)+(m2/m1)*(1.0+c*c2))+b
-    v_z=[a(M1M2)(1 +c C1)]+ [a(M2M1)(1 +c C2)] +b (Eq 7)
-    # Code a*((m1/m2)*(1.0+c*c1)+(m2/m1)*(1.0+c*c2))+b
+```python
+v_ρ=[a(M1M2)(1 +c C1)]+ [a(M2M1)(1 +c C2)] +b (Eq 5)
+#Code a*((m1/m2)*(1.0+c*c1)+(m2/m1)*(1.0+c*c2))+b
+v_z=[a(M1M2)(1 +c C1)]+ [a(M2M1)(1 +c C2)] +b (Eq 7)
+# Code a*((m1/m2)*(1.0+c*c1)+(m2/m1)*(1.0+c*c2))+b
+```
 
 **APPROVED**
 
-Coefficients for v_p taken from Eq 6
+Coefficients for v_p taken from Eq 6 https://arxiv.org/pdf/1612.03665.pdf#equation.3.6
 
-    a=−0.219479,  b= 0.444836,  c=−2.67385
-    # Code
-    a=-0.219479
-    b=0.444836
-    c=-2.67385
+https://arxiv.org/pdf/1612.03665.pdf#equation.3.7
+
+```python
+a=−0.219479,  b= 0.444836,  c=−2.67385
+# Code a=-0.219479 b=0.444836 c=-2.67385
+```
 
 **APPROVED**
 
-Coefficients for v_z taken from Eq 8
+Coefficients for v_z taken from Eq 8: https://arxiv.org/pdf/1612.03665.pdf#equation.3.8
 
-    a=−0.315585,  b=0.63808,  c=−1.00757
-    # Code
-    a=-0.315585
-    b=0.63808
-    c=-1.00757
+```python
+a=−0.315585,  b=0.63808,  c=−1.00757
+# Code a=-0.315585 b=0.63808 c=-1.00757
+```
 
 **APPROVED**
