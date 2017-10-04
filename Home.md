@@ -39,7 +39,8 @@ if 'dlam_tilde' in list(data_out.columns):
     print 'setting dlambdat to dlam_tilde'
 if 'lam_tilde' in list(data_out.columns):
     data_out['lambdat'] = data_out['lam_tilde']
-    print 'setting lambdat to lam_tilde'```
+    print 'setting lambdat to lam_tilde'
+```
 
 **APPROVED**
 
