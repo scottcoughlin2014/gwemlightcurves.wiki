@@ -1,16 +1,16 @@
 - [Introduction](#introduction)
-  - [Calculating compactness and baryonic mass form fits](#Calculating compactness and baryonic mass form fits)
+  - [Calculating compactness and baryonic mass from fits](#Calculating-compactness-and-baryonic-mass-from-fits)
     - [read_samples](#read_samples)
     - [tidal_lambda_from_tilde](#tidal_lambda_from_tilde)
     - [CLove](#CLove)
     - [EOSfit](#EOSfit)
-  - [Calculating Mass Ejecta and Velocity of Ejecta from Fits](#Calculating Mass Ejecta and Velocity of Ejecta from Fits)
-    - [Calculating Mass Ejecta](#Calculating Mass Ejecta)
-    - [Calculating Velocity of Ejecta](#Calculating Velocity of Ejecta)
+  - [Calculating Mass Ejecta and Velocity of Ejecta from Fits](#Calculating-Mass-Ejecta-and-Velocity-of-Ejecta-from-Fits)
+    - [Calculating Mass Ejecta](#Calculating-Mass-Ejecta)
+    - [Calculating Velocity of Ejecta](#Calculating-Velocity-of-Ejecta)
   - [Light Curves](#Light Curves)
     - [Metzger](#Metzger)
     - [WoKo](#WoKo)
-    - [Dietrich and Ulejvic](#Dietrich and Ulejvic)
+    - [Dietrich and Uljevic](#Dietrich-and-Uljevic)
 
 # Introduction
 
@@ -20,7 +20,7 @@ Reviewing: `run_parameterized_models_event.py`
 
 For even more information see: https://gwemlightcurves.github.io/examples/index.html
 
-## Calculating compactness and baryonic mass form fits
+## Calculating compactness and baryonic mass from fits
 
 ```python
 samples = KNTable.read_samples(opts.posterior_samples)
@@ -334,5 +334,5 @@ Finally now that we have calcualted mej and vej from fits appropriately. We must
 ### WoKo
 [code](https://gwemlightcurves.github.io/_modules/gwemlightcurves/KNModels/io/WoKo2017.html#calc_lc)
 
-### Dietrich and Ulejvic
+### Dietrich and Uljevic
 [code](https://gwemlightcurves.github.io/_modules/gwemlightcurves/KNModels/io/DiUj2017.html#calc_lc)
