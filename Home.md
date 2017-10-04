@@ -1,8 +1,12 @@
+# Introduction
+
 Welcome to the gwemlightcurves review wiki!
 
 Reviewing: `run_parameterized_models_event.py`
 
 For even more information see: https://gwemlightcurves.github.io/examples/index.html
+
+## Calculating compactness and baryonic mass form fits
 
 ```python
 samples = KNTable.read_samples(opts.posterior_samples)
@@ -18,6 +22,7 @@ samples = samples.calc_compactness()
 samples = samples.calc_baryonic_mass()
 ```
 
+### read_samples
 The first snippet of code to be reviewed is to make sure that the samples are being read correctly and we are using m1_source from samples.
 
 ```python
@@ -44,6 +49,7 @@ if 'lam_tilde' in list(data_out.columns):
 
 **APPROVED**
 
+### tidal_lambda_from_tilde
 Next is to make sure the transformation of the parameters in data_out into `lamba1` and `lambda2` values is correct [code](https://gwemlightcurves.github.io/api/gwemlightcurves.KNModels.table.html#gwemlightcurves.KNModels.table.tidal_lambda_from_tilde)
 
 
@@ -151,7 +157,9 @@ now solve for lambda2 in terms of lambda1 to get lamda1 out
 
 **APPROVED**
 
-Next the lambda values get pass into [code](https://gwemlightcurves.github.io/api/gwemlightcurves.KNModels.table.html#gwemlightcurves.KNModels.table.CLove)
+### CLove
+
+Next the lambda values get pass into [code](https://gwemlightcurves.github.io/api/gwemlightcurves.KNModels.table.html#gwemlightcurves.KNModels.table.CLove) in order to calculate the compactness of the NS from a fit.
 
     def CLove(lmbda):
         """
@@ -189,8 +197,9 @@ Coefficients are successfully recovered from the paper
 
 The equation 78 is represented correctly here `cc = a0 + (a1 + a2*ll)*ll` and `np.log` is the natural log.
 
-Then calculate the baryonic mass from masses and CLove
+### EOSfit
 
+Then calculate the baryonic mass from fit using masses and compactness calculated from fit using CLove.
     mb1 = EOSfit(m1,c1)
     mb2 = EOSfit(m2,c2)
 
@@ -207,10 +216,15 @@ def EOSfit(mns,c):
 
 **APPROVED**
 
+
+## Calculating Mass Ejecta and Velocity of Ejecta from Fits
+
 Now that we have correctly calculated Baryonic Mass and compactness from fits to give us a EoS agnostic values, we calculate the Mass Ejecta and Velocity of Mass Ejecta from fits in order to feed into the light curves models.
 
 We need to check `calc_vej` [code](https://gwemlightcurves.github.io/api/gwemlightcurves.EjectaFits.DiUj2017.html#gwemlightcurves.EjectaFits.DiUj2017.calc_vej) and `calc_mej` [code](https://gwemlightcurves.github.io/api/gwemlightcurves.EjectaFits.DiUj2017.html#gwemlightcurves.EjectaFits.DiUj2017.calc_meje) are right:
 
+
+### Calculating Mass Ejecta 
 Mass ejecta is calculated from Tim Dietrich and Maximiliano Ujevic
 
 https://arxiv.org/pdf/1612.03665.pdf#equation.3.1
@@ -241,6 +255,8 @@ https://arxiv.org/pdf/1612.03665.pdf#equation.3.2
     a=−1.35695,  b= 6.11252,  c=−49.43355,  d= 16.1144,  n=−2.5484
 
 **APPROVED**
+
+### Calculating Velocity of Ejecta 
 
 Now we look at the velocity of the ejecta also calculated from
 
@@ -294,3 +310,15 @@ a=−0.315585,  b=0.63808,  c=−1.00757
 ```
 
 **APPROVED**
+
+## Light Curves
+Finally now that we have calcualted mej and vej from fits appropriately. We must calculate lightcurves. Here I present the review of three of these lightcurves.
+
+### Metzger
+[code](https://gwemlightcurves.github.io/_modules/gwemlightcurves/KNModels/io/Me2017.html#calc_lc)
+
+### WoKo
+[code](https://gwemlightcurves.github.io/_modules/gwemlightcurves/KNModels/io/WoKo2017.html#calc_lc)
+
+### Dietrich and Ulejvic
+[code](https://gwemlightcurves.github.io/_modules/gwemlightcurves/KNModels/io/DiUj2017.html#calc_lc)
