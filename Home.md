@@ -194,14 +194,16 @@ Then calculate the baryonic mass from masses and CLove
     mb1 = EOSfit(m1,c1)
     mb2 = EOSfit(m2,c2)
 
-# Equation to relate EOS and neutron star mass to Baryonic mass [code](https://gwemlightcurves.github.io/api/gwemlightcurves.KNModels.table.html#gwemlightcurves.KNModels.table.EOSfit)
+Equation to relate EOS and neutron star mass to Baryonic mass [code](https://gwemlightcurves.github.io/api/gwemlightcurves.KNModels.table.html#gwemlightcurves.KNModels.table.EOSfit)
 
-# Eq 8: https://arxiv.org/pdf/1708.07714.pdf
+https://arxiv.org/pdf/1708.07714.pdf#equation.5.8
 
 
-    def EOSfit(mns,c):
-        mb = mns*(1 + 0.8857853174243745*c**1.2082383572002926)
-        return mb
+```python
+def EOSfit(mns,c):
+    mb = mns*(1 + 0.8857853174243745*c**1.2082383572002926)
+    return mb
+```
 
 **APPROVED**
 
