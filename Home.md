@@ -1,4 +1,16 @@
 - [Introduction](#introduction)
+  - [Calculating compactness and baryonic mass form fits](#Calculating compactness and baryonic mass form fits)
+    - [read_samples](#read_samples)
+    - [tidal_lambda_from_tilde](#tidal_lambda_from_tilde)
+    - [CLove](#CLove)
+    - [EOSfit](#EOSfit)
+  - [Calculating Mass Ejecta and Velocity of Ejecta from Fits](#Calculating Mass Ejecta and Velocity of Ejecta from Fits)
+    - [Calculating Mass Ejecta](#Calculating Mass Ejecta)
+    - [Calculating Velocity of Ejecta](#Calculating Velocity of Ejecta)
+  - [Light Curves](#Light Curves)
+    - [Metzger](#Metzger)
+    - [WoKo](#WoKo)
+    - [Dietrich and Ulejvic](#Dietrich and Ulejvic)
 
 # Introduction
 
