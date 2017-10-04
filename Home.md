@@ -2,6 +2,8 @@ Welcome to the gwemlightcurves review wiki!
 
 Reviewing: `run_parameterized_models_event.py`
 
+For even more information see: https://gwemlightcurves.github.io/examples/index.html
+
 ```python
 samples = KNTable.read_samples(opts.posterior_samples)
 
@@ -19,26 +21,25 @@ samples = samples.calc_baryonic_mass()
 The first snippet of code to be reviewed is to make sure that the samples are being read correctly and we are using m1_source from samples.
 
 ```python
-        import os
-        if not os.path.isfile(filename_samples):
-            raise ValueError("Sample file supplied does not exist")
+import os
+if not os.path.isfile(filename_samples):
+    raise ValueError("Sample file supplied does not exist")
 
-        data_out = Table.read(filename_samples, format='ascii')
+data_out = Table.read(filename_samples, format='ascii')
 
-        if 'm1_source' in list(data_out.columns):
-            data_out['m1'] = data_out['m1_source']
-            print 'setting m1 to m1_source'
-        if 'm2_source' in list(data_out.columns):
-            data_out['m2'] = data_out['m2_source']
-            print 'setting m2 to m2_source'
+if 'm1_source' in list(data_out.columns):
+    data_out['m1'] = data_out['m1_source']
+    print 'setting m1 to m1_source'
+if 'm2_source' in list(data_out.columns):
+    data_out['m2'] = data_out['m2_source']
+    print 'setting m2 to m2_source'
 
-        if 'dlam_tilde' in list(data_out.columns):
-            data_out['dlambdat'] = data_out['dlam_tilde']
-            print 'setting dlambdat to dlam_tilde'
-        if 'lam_tilde' in list(data_out.columns):
-            data_out['lambdat'] = data_out['lam_tilde']
-            print 'setting lambdat to lam_tilde'
-```
+if 'dlam_tilde' in list(data_out.columns):
+    data_out['dlambdat'] = data_out['dlam_tilde']
+    print 'setting dlambdat to dlam_tilde'
+if 'lam_tilde' in list(data_out.columns):
+    data_out['lambdat'] = data_out['lam_tilde']
+    print 'setting lambdat to lam_tilde'```
 
 **APPROVED**
 
