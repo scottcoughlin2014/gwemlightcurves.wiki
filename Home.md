@@ -330,9 +330,13 @@ Finally now that we have calcualted mej and vej from fits appropriately. We must
 
 ### Metzger
 [code](https://gwemlightcurves.github.io/_modules/gwemlightcurves/KNModels/io/Me2017.html#calc_lc)
+Line by line review complete
+In addition, results were compared to a separate implementation of the Metzger model (also reviewed line by line) and give both give consistent results
 
 ### WoKo
 [code](https://gwemlightcurves.github.io/_modules/gwemlightcurves/KNModels/io/WoKo2017.html#calc_lc)
+Line by line review complete
 
 ### Dietrich and Uljevic
 [code](https://gwemlightcurves.github.io/_modules/gwemlightcurves/KNModels/io/DiUj2017.html#calc_lc)
+Line by line review complete
